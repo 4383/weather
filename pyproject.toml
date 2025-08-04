@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling >= 1.26"]
+build-backend = "hatchling.build"
+
+
+[project]
+name = "weather_app"
+authors = [
+	{name = "Hervé Beraud", email = "hberaud@redhat.com"}
+]
+readme = "README.md"
+license = "GPL-3.0-or-later"
+dynamic = ["version"]
+description = "A command-line weather app."
+dependencies = [
+    "requests",
+    "certifi",
+    "charset-normalizer",
+    "idna",
+    "urllib3",
+]
+
+[project.urls]
+Repository = "https://github.com/4383/weather.git"
+Issues = "https://github.com/4383/weather/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "requests-mock",
+    "black",
+    "click",
+    "mypy-extensions",
+    "packaging",
+    "pathspec",
+    "platformdirs",
+    "pluggy",
+    "Pygments",
+    "iniconfig",
+    "coverage",
+]
+
+[project.scripts]
+weather = "weather_app.main:main"
